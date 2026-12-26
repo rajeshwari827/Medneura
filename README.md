@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 1. INTRODUCTION AND OBJECTIVES 
 
 1.1 Introduction 
@@ -5,6 +6,14 @@
 MedNeura – Health and Report Management System is a web-based healthcare application developed to manage medical reports and patient health information digitally. It belongs to the Healthcare and Medical Information Management domain and uses web technologies with AI-assisted features. The system allows users to register, log in, upload and manage medical reports, view previous health records, and receive AI-assisted explanations of medical information along with general health and exercise guidance. It is mainly intended for patients, general users, and caregivers. The main purpose of MedNeura is to make health information easier to store, access, and understand while reducing the difficulties of managing medical records manually. 
 
 1.2 Objectives 
+=======
+Preliminary Investigation 
+
+MedNeura – Health and Report Management System is a web-based healthcare application developed to manage medical reports and patient health information digitally. It belongs to the Healthcare and Medical Information Management domain and uses web technologies with AI-assisted features. The system allows users to register, log in, upload and manage medical reports, view previous health records, and receive AI-assisted explanations of medical information along with general health and exercise guidance. It is mainly intended for patients, general users, and caregivers. The main purpose of MedNeura is to make health information easier to store, access, and understand while reducing the difficulties of managing medical records manually.
+
+
+Objectives 
+>>>>>>> b45701da26b11bb57b07d17b4ca2ee8e14d01446
 
 Specific and Measurable Objectives of the Project 
 
@@ -38,6 +47,7 @@ The MedNeura project includes user registration and login, medical report upload
 
 1.4 Existing System and Proposed System  
 
+<<<<<<< HEAD
 In the existing system, medical reports and health records are mostly maintained in physical files or stored separately on digital devices. Users may face difficulties in organising reports, finding previous medical information, and understanding complex medical terms. The proposed MedNeura system improves this process by providing a centralised web-based platform where users can upload, store, and access medical reports digitally. It also offers AI-assisted explanations of medical information, maintains medical history, and provides general health and exercise guidance. This makes managing health records more organised, convenient, and accessible while reducing manual effort and paperwork. 
 
  
@@ -127,3 +137,6 @@ Compatibility: The application should work on commonly used browsers and devices
 Maintainability: The system should be easy to update and modify. 
 
 Privacy: Patient medical information must remain confidential.
+=======
+In the existing system, medical reports and health records are mostly maintained in physical files or stored separately on digital devices. Users may face difficulties in organising reports, finding previous medical information, and understanding complex medical terms. The proposed MedNeura system improves this process by providing a centralised web-based platform where users can upload, store, and access medical reports digitally. It also offers AI-assisted explanations of medical information, maintains medical history, and provides general health and exercise guidance. This makes managing health records more organised, convenient, and accessible while reducing manual effort and paperwork.
+>>>>>>> b45701da26b11bb57b07d17b4ca2ee8e14d01446
