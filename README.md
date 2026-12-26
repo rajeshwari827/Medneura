@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 1. INTRODUCTION AND OBJECTIVES 
 
 1.1 Introduction 
