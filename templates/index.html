@@ -1,3 +1,929 @@
+
 {% extends "base.html" %}
-{% block title %}Home | MedNeura{% endblock %}
-{% block content %}<h1>Welcome to MedNeura</h1>{% endblock %}
+
+{% block title %}MedNeura | Your Smart Healthcare Companion{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6 fade-in">
+
+                <span class="section-subtitle">
+                    YOUR HEALTH, OUR PRIORITY
+                </span>
+
+                <h1>
+                    Smarter Healthcare.
+                    <span>Healthier Tomorrow.</span>
+                </h1>
+
+                <p>
+                    Welcome to MedNeura, your intelligent healthcare
+                    companion. Explore health information, understand
+                    symptoms, discover medicines and get assistance
+                    with our AI-powered healthcare platform.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3">
+
+                    <a href="/register" class="btn btn-primary btn-lg">
+                        Get Started
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+
+                    <a href="/chatbot"
+                       class="btn btn-outline-primary btn-lg">
+                        <i class="bi bi-robot me-2"></i>
+                        Talk to AI
+                    </a>
+
+                </div>
+
+                <div class="d-flex flex-wrap gap-4 mt-4">
+
+                    <div>
+                        <h5 class="fw-bold mb-0 text-primary">
+                            AI Powered
+                        </h5>
+                        <small class="text-muted">Smart Assistance</small>
+                    </div>
+
+                    <div>
+                        <h5 class="fw-bold mb-0 text-primary">
+                            24/7
+                        </h5>
+                        <small class="text-muted">Online Access</small>
+                    </div>
+
+                    <div>
+                        <h5 class="fw-bold mb-0 text-primary">
+                            Easy
+                        </h5>
+                        <small class="text-muted">User Experience</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-6">
+
+                <div class="position-relative">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900"
+                        alt="Healthcare professional providing medical care"
+                        class="hero-image"
+                        loading="eager"
+                    >
+
+                    <div class="custom-card position-absolute bottom-0 start-0 m-3"
+                         style="max-width: 230px;">
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <div class="card-icon mb-0">
+                                <i class="bi bi-heart-pulse"></i>
+                            </div>
+
+                            <div>
+                                <h6 class="fw-bold mb-0">
+                                    Your Health Matters
+                                </h6>
+
+                                <small class="text-muted">
+                                    Care starts with awareness.
+                                </small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= INTRODUCTION ================= -->
+
+<section>
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-subtitle">
+                WELCOME TO MEDNEURA
+            </span>
+
+            <h2>Healthcare Made Simpler and Smarter</h2>
+
+            <p>
+                MedNeura brings useful healthcare information and
+                intelligent digital tools together in one convenient
+                platform.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="custom-card text-center">
+
+                    <div class="card-icon mx-auto">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+
+                    <h5 class="fw-bold">Health Awareness</h5>
+
+                    <p>
+                        Learn about health conditions, symptoms and
+                        preventive healthcare practices.
+                    </p>
+
+                </div>
+            </div>
+
+
+            <div class="col-md-4">
+                <div class="custom-card text-center">
+
+                    <div class="card-icon mx-auto">
+                        <i class="bi bi-cpu"></i>
+                    </div>
+
+                    <h5 class="fw-bold">Smart Technology</h5>
+
+                    <p>
+                        Explore intelligent digital tools designed
+                        to make healthcare information accessible.
+                    </p>
+
+                </div>
+            </div>
+
+
+            <div class="col-md-4">
+                <div class="custom-card text-center">
+
+                    <div class="card-icon mx-auto">
+                        <i class="bi bi-person-heart"></i>
+                    </div>
+
+                    <h5 class="fw-bold">User Friendly</h5>
+
+                    <p>
+                        Access healthcare information through a
+                        simple and convenient website experience.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= SERVICES SECTION ================= -->
+
+<section class="services-section" id="services">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-subtitle">
+                WHAT WE OFFER
+            </span>
+
+            <h2>Explore Our Healthcare Services</h2>
+
+            <p>
+                Discover the digital healthcare services available
+                through the MedNeura platform.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- AI CHATBOT -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="service-card">
+
+                    <div class="card-icon">
+                        <i class="bi bi-robot"></i>
+                    </div>
+
+                    <h5>AI Health Assistant</h5>
+
+                    <p>
+                        Ask health-related questions and explore
+                        healthcare information with our AI assistant.
+                    </p>
+
+                    <a href="/chatbot" class="text-primary fw-bold">
+                        Explore Assistant
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- DISEASE PREDICTION -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="service-card">
+
+                    <div class="card-icon">
+                        <i class="bi bi-clipboard2-pulse"></i>
+                    </div>
+
+                    <h5>Disease Prediction</h5>
+
+                    <p>
+                        Enter selected health information and explore
+                        preliminary model-based health predictions.
+                    </p>
+
+                    <a href="/disease-prediction"
+                       class="text-primary fw-bold">
+                        Explore Prediction
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- MEDICINE INFORMATION -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="service-card">
+
+                    <div class="card-icon">
+                        <i class="bi bi-capsule"></i>
+                    </div>
+
+                    <h5>Medicine Information</h5>
+
+                    <p>
+                        Explore medicine-related information,
+                        including uses, precautions and details.
+                    </p>
+
+                    <a href="/medicine" class="text-primary fw-bold">
+                        Explore Medicines
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- HEALTH ARTICLES -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="service-card">
+
+                    <div class="card-icon">
+                        <i class="bi bi-journal-medical"></i>
+                    </div>
+
+                    <h5>Health Articles</h5>
+
+                    <p>
+                        Read informative articles about wellness,
+                        healthy habits and disease awareness.
+                    </p>
+
+                    <a href="/articles" class="text-primary fw-bold">
+                        Read Articles
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- USER DASHBOARD -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="service-card">
+
+                    <div class="card-icon">
+                        <i class="bi bi-person-vcard"></i>
+                    </div>
+
+                    <h5>User Dashboard</h5>
+
+                    <p>
+                        Access your personal account and available
+                        healthcare platform features in one place.
+                    </p>
+
+                    <a href="/dashboard" class="text-primary fw-bold">
+                        View Dashboard
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- APPOINTMENT -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="service-card">
+
+                    <div class="card-icon">
+                        <i class="bi bi-calendar2-check"></i>
+                    </div>
+
+                    <h5>Appointment Assistance</h5>
+
+                    <p>
+                        Explore appointment-related healthcare
+                        assistance and consultation information.
+                    </p>
+
+                    <a href="/contact" class="text-primary fw-bold">
+                        Get Assistance
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= AI HEALTHCARE SECTION ================= -->
+
+<section>
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+
+                <img
+                    src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=900"
+                    alt="Modern healthcare technology"
+                    class="hero-image"
+                    loading="lazy"
+                >
+
+            </div>
+
+
+            <div class="col-lg-6">
+
+                <span class="section-subtitle">
+                    INTELLIGENT HEALTHCARE
+                </span>
+
+                <h2 class="fw-bold mt-3 mb-3">
+                    Meet Your AI Health Assistant
+                </h2>
+
+                <p class="text-muted">
+                    Healthcare information should be easy to understand.
+                    MedNeura provides an interactive AI-powered
+                    assistant to help users explore general health
+                    information and find answers to common questions.
+                </p>
+
+
+                <div class="d-flex gap-3 mb-3">
+
+                    <div class="card-icon flex-shrink-0">
+                        <i class="bi bi-chat-dots"></i>
+                    </div>
+
+                    <div>
+                        <h6 class="fw-bold">Interactive Conversations</h6>
+                        <p class="text-muted">
+                            Ask questions through a simple chat interface.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="d-flex gap-3 mb-3">
+
+                    <div class="card-icon flex-shrink-0">
+                        <i class="bi bi-lightbulb"></i>
+                    </div>
+
+                    <div>
+                        <h6 class="fw-bold">Helpful Information</h6>
+                        <p class="text-muted">
+                            Understand general health topics more easily.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <a href="/chatbot" class="btn btn-primary mt-3">
+                    Try AI Assistant
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= DISEASE PREDICTION SECTION ================= -->
+
+<section class="services-section">
+
+    <div class="container">
+
+        <div class="row align-items-center g-4">
+
+            <div class="col-lg-7">
+
+                <span class="section-subtitle">
+                    SMART HEALTH ANALYSIS
+                </span>
+
+                <h2 class="fw-bold mt-3">
+                    Understand Your Health Better
+                </h2>
+
+                <p class="text-muted mt-3">
+                    Explore our disease prediction feature, where
+                    selected health inputs can be processed through
+                    a machine learning model to generate preliminary
+                    predictions.
+                </p>
+
+                <ul class="list-unstyled mt-4">
+
+                    <li class="mb-3">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Easy-to-use health input forms
+                    </li>
+
+                    <li class="mb-3">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Model-based preliminary predictions
+                    </li>
+
+                    <li class="mb-3">
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Simple and understandable results
+                    </li>
+
+                </ul>
+
+                <a href="/disease-prediction"
+                   class="btn btn-primary mt-2">
+                    Explore Disease Prediction
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+
+            </div>
+
+
+            <div class="col-lg-5">
+
+                <div class="custom-card text-center p-5">
+
+                    <div class="card-icon mx-auto">
+                        <i class="bi bi-activity"></i>
+                    </div>
+
+                    <h4 class="fw-bold">
+                        Health Analysis
+                    </h4>
+
+                    <p class="text-muted">
+                        Technology that helps make health information
+                        more accessible.
+                    </p>
+
+                    <i class="bi bi-heart-pulse-fill text-primary"
+                       style="font-size: 75px;">
+                    </i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MEDICINE SECTION ================= -->
+
+<section>
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-5">
+
+                <img
+                    src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=900"
+                    alt="Medicines and healthcare products"
+                    class="hero-image"
+                    loading="lazy"
+                >
+
+            </div>
+
+
+            <div class="col-lg-7">
+
+                <span class="section-subtitle">
+                    MEDICINE KNOWLEDGE
+                </span>
+
+                <h2 class="fw-bold mt-3">
+                    Medicine Information at Your Fingertips
+                </h2>
+
+                <p class="text-muted mt-3">
+                    Learn about medicines through accessible
+                    information covering their uses, precautions
+                    and other relevant details.
+                </p>
+
+                <a href="/medicine" class="btn btn-primary mt-3">
+                    Explore Medicine Information
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= HEALTH ARTICLES SECTION ================= -->
+
+<section class="services-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-subtitle">
+                HEALTH AND WELLNESS
+            </span>
+
+            <h2>Learn. Understand. Stay Healthy.</h2>
+
+            <p>
+                Explore useful healthcare topics and develop
+                awareness about healthy living.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="custom-card p-0 overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=700"
+                        alt="Healthy food"
+                        style="width:100%; height:210px; object-fit:cover;"
+                        loading="lazy"
+                    >
+
+                    <div class="p-4">
+
+                        <span class="badge bg-primary-subtle text-primary">
+                            Nutrition
+                        </span>
+
+                        <h5 class="fw-bold mt-3">
+                            Importance of Healthy Eating
+                        </h5>
+
+                        <p class="text-muted">
+                            Understand how balanced nutrition
+                            supports general well-being.
+                        </p>
+
+                        <a href="/articles" class="text-primary fw-bold">
+                            Read More
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="custom-card p-0 overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=700"
+                        alt="Physical fitness and exercise"
+                        style="width:100%; height:210px; object-fit:cover;"
+                        loading="lazy"
+                    >
+
+                    <div class="p-4">
+
+                        <span class="badge bg-success-subtle text-success">
+                            Fitness
+                        </span>
+
+                        <h5 class="fw-bold mt-3">
+                            Benefits of Regular Exercise
+                        </h5>
+
+                        <p class="text-muted">
+                            Discover how physical activity can
+                            support a healthier lifestyle.
+                        </p>
+
+                        <a href="/articles" class="text-primary fw-bold">
+                            Read More
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="custom-card p-0 overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=700"
+                        alt="Relaxation and mental wellness"
+                        style="width:100%; height:210px; object-fit:cover;"
+                        loading="lazy"
+                    >
+
+                    <div class="p-4">
+
+                        <span class="badge bg-info-subtle text-info">
+                            Wellness
+                        </span>
+
+                        <h5 class="fw-bold mt-3">
+                            Taking Care of Mental Health
+                        </h5>
+
+                        <p class="text-muted">
+                            Learn about everyday practices that
+                            support mental well-being.
+                        </p>
+
+                        <a href="/articles" class="text-primary fw-bold">
+                            Read More
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="text-center mt-5">
+
+            <a href="/articles" class="btn btn-outline-primary">
+                View All Articles
+                <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= WHY CHOOSE MEDNEURA ================= -->
+
+<section>
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-subtitle">
+                WHY MEDNEURA
+            </span>
+
+            <h2>Healthcare Information Within Reach</h2>
+
+            <p>
+                We aim to make healthcare information easier
+                to explore through a convenient digital platform.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-md-3 col-6 text-center">
+
+                <div class="card-icon mx-auto">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+
+                <h6 class="fw-bold">Convenient Access</h6>
+
+                <p class="text-muted small">
+                    Explore available services online.
+                </p>
+
+            </div>
+
+
+            <div class="col-md-3 col-6 text-center">
+
+                <div class="card-icon mx-auto">
+                    <i class="bi bi-stars"></i>
+                </div>
+
+                <h6 class="fw-bold">Smart Features</h6>
+
+                <p class="text-muted small">
+                    Explore technology-based tools.
+                </p>
+
+            </div>
+
+
+            <div class="col-md-3 col-6 text-center">
+
+                <div class="card-icon mx-auto">
+                    <i class="bi bi-book-half"></i>
+                </div>
+
+                <h6 class="fw-bold">Health Education</h6>
+
+                <p class="text-muted small">
+                    Discover useful health information.
+                </p>
+
+            </div>
+
+
+            <div class="col-md-3 col-6 text-center">
+
+                <div class="card-icon mx-auto">
+                    <i class="bi bi-phone"></i>
+                </div>
+
+                <h6 class="fw-bold">Responsive Design</h6>
+
+                <p class="text-muted small">
+                    Access the website across devices.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FINAL CALL TO ACTION ================= -->
+
+<section class="services-section">
+
+    <div class="container">
+
+        <div class="text-center custom-card p-5"
+             style="background:linear-gradient(135deg,#e7f4ff,#d9f5f2);">
+
+            <span class="section-subtitle">
+                START YOUR JOURNEY
+            </span>
+
+            <h2 class="fw-bold mt-3">
+                Your Health Journey Starts Here!
+            </h2>
+
+            <p class="text-muted mx-auto mt-3"
+               style="max-width:650px;">
+
+                Join MedNeura and explore a smarter way to access
+                healthcare information and digital health services.
+
+            </p>
+
+            <div class="d-flex justify-content-center flex-wrap gap-3 mt-4">
+
+                <a href="/register" class="btn btn-primary">
+                    Create Your Account
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+
+                <a href="/contact" class="btn btn-outline-primary">
+                    Contact Us
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MEDICAL DISCLAIMER ================= -->
+
+<section class="py-4">
+
+    <div class="container">
+
+        <div class="alert alert-info border-0">
+
+            <h6 class="fw-bold">
+                <i class="bi bi-info-circle me-2"></i>
+                Medical Disclaimer
+            </h6>
+
+            <p class="small mb-0">
+                MedNeura provides general healthcare information
+                and educational tools. AI-generated responses and
+                disease predictions are not medical diagnoses.
+                Always consult a qualified healthcare professional
+                for diagnosis, treatment and medical decisions.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

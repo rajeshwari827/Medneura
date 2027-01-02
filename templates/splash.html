@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedNeura | Welcome</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f9fc;
+        }
+
+        .splash {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #f5fbff, #e4f4f7);
+        }
+
+        .logo {
+            width: 95px;
+            height: 95px;
+            margin: auto;
+            background: #087f8c;
+            color: white;
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            box-shadow: 0 10px 30px #087f8c33;
+            animation: pulse 1.5s infinite;
+        }
+
+        h1 {
+            color: #087f8c;
+            font-size: 48px;
+            margin-top: 22px;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            color: #607d8b;
+            letter-spacing: 3px;
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        .loader {
+            width: 220px;
+            height: 5px;
+            background: #cde5e9;
+            border-radius: 10px;
+            margin: 35px auto 18px;
+            overflow: hidden;
+        }
+
+        .progress {
+            width: 0;
+            height: 100%;
+            background: #087f8c;
+            animation: loading 3s linear forwards;
+        }
+
+        .message {
+            color: #607d8b;
+            font-size: 14px;
+        }
+
+        @keyframes loading {
+            to { width: 100%; }
+        }
+
+        @keyframes pulse {
+            50% { transform: scale(1.08); }
+        }
+
+        .fade-out {
+            animation: fadeOut 0.7s forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="splash" id="splash">
+    <div>
+        <div class="logo">
+            <i class="bi bi-heart-pulse-fill"></i>
+        </div>
+
+        <h1>MedNeura</h1>
+
+        <p class="tagline">
+            SMARTER HEALTHCARE. BETTER LIVING.
+        </p>
+
+        <div class="loader">
+            <div class="progress"></div>
+        </div>
+
+        <p class="message">Preparing your healthcare experience...</p>
+    </div>
+</div>
+
+<script>
+    setTimeout(function() {
+        document.getElementById("splash").classList.add("fade-out");
+
+        setTimeout(function() {
+            window.location.href = "/home";
+        }, 700);
+
+    }, 3000);
+</script>
+
+</body>
+</html>

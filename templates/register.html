@@ -1,3 +1,533 @@
+
 {% extends "base.html" %}
-{% block title %}Register | MedNeura{% endblock %}
-{% block content %}<h1>Register</h1>{% endblock %}
+
+{% block title %}Create Account | MedNeura{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="container">
+
+        <div class="row justify-content-center align-items-center g-5">
+
+            <!-- LEFT INFORMATION SECTION -->
+
+            <div class="col-lg-5 d-none d-lg-block">
+
+                <span class="section-subtitle">
+                    JOIN MEDNEURA
+                </span>
+
+                <h1 class="fw-bold mt-3">
+                    Begin Your
+                    <span class="text-primary">Health Journey</span>
+                    With Us.
+                </h1>
+
+                <p class="text-muted mt-3">
+                    Create your MedNeura account to explore
+                    healthcare information, intelligent health
+                    tools and digital healthcare services.
+                </p>
+
+                <img
+                    src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=800"
+                    alt="Healthcare professional assisting a patient"
+                    class="hero-image mt-4"
+                    loading="lazy"
+                >
+
+                <div class="mt-4">
+
+                    <div class="d-flex gap-3 mb-3">
+
+                        <div class="card-icon">
+                            <i class="bi bi-person-check"></i>
+                        </div>
+
+                        <div>
+                            <h6 class="fw-bold">Personal Account</h6>
+
+                            <p class="text-muted small">
+                                Create your own account on MedNeura.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="d-flex gap-3">
+
+                        <div class="card-icon">
+                            <i class="bi bi-heart-pulse"></i>
+                        </div>
+
+                        <div>
+                            <h6 class="fw-bold">Smart Healthcare</h6>
+
+                            <p class="text-muted small">
+                                Explore convenient digital health services.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- REGISTRATION FORM -->
+
+            <div class="col-lg-6 col-md-9">
+
+                <div class="auth-card">
+
+                    <div class="text-center mb-4">
+
+                        <div class="card-icon mx-auto">
+                            <i class="bi bi-person-plus"></i>
+                        </div>
+
+                        <h2>Create Account</h2>
+
+                        <p class="text-muted">
+                            Register to become a MedNeura member.
+                        </p>
+
+                    </div>
+
+
+                    <!-- FLASH MESSAGES -->
+
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+
+                        {% if messages %}
+
+                            {% for category, message in messages %}
+
+                                <div class="alert alert-{{ category }} alert-dismissible fade show"
+                                     role="alert">
+
+                                    {{ message }}
+
+                                    <button type="button"
+                                            class="btn-close"
+                                            data-bs-dismiss="alert">
+                                    </button>
+
+                                </div>
+
+                            {% endfor %}
+
+                        {% endif %}
+
+                    {% endwith %}
+
+
+                    <!-- FORM -->
+
+                    <form action="{{ url_for('register') }}"
+                          method="POST"
+                          class="needs-validation"
+                          id="registerForm"
+                          novalidate>
+
+                        {% if csrf_token is defined %}
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   value="{{ csrf_token() }}">
+                        {% endif %}
+
+
+                        <!-- FULL NAME -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold"
+                                   for="full_name">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="full_name"
+                                name="full_name"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                                minlength="2"
+                                maxlength="100"
+                                required
+                            >
+
+                            <div class="invalid-feedback">
+                                Please enter your full name.
+                            </div>
+
+                        </div>
+
+
+                        <!-- EMAIL AND PHONE -->
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold"
+                                       for="email">
+                                    Email Address
+                                </label>
+
+                                <input
+                                    type="email"
+                                    class="form-control"
+                                    id="email"
+                                    name="email"
+                                    placeholder="Enter email"
+                                    autocomplete="email"
+                                    required
+                                >
+
+                                <div class="invalid-feedback">
+                                    Enter a valid email address.
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold"
+                                       for="phone">
+                                    Phone Number
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    class="form-control"
+                                    id="phone"
+                                    name="phone"
+                                    placeholder="Enter phone number"
+                                    autocomplete="tel"
+                                    pattern="[0-9]{10}"
+                                    maxlength="10"
+                                    inputmode="numeric"
+                                    required
+                                >
+
+                                <div class="invalid-feedback">
+                                    Enter a valid 10-digit phone number.
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- DATE OF BIRTH AND GENDER -->
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold"
+                                       for="dob">
+                                    Date of Birth
+                                </label>
+
+                                <input
+                                    type="date"
+                                    class="form-control"
+                                    id="dob"
+                                    name="dob"
+                                    required
+                                >
+
+                                <div class="invalid-feedback">
+                                    Please select your date of birth.
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-semibold"
+                                       for="gender">
+                                    Gender
+                                </label>
+
+                                <select
+                                    class="form-select"
+                                    id="gender"
+                                    name="gender"
+                                    required>
+
+                                    <option value="" selected disabled>
+                                        Select Gender
+                                    </option>
+
+                                    <option value="Male">Male</option>
+
+                                    <option value="Female">Female</option>
+
+                                    <option value="Other">Other</option>
+
+                                    <option value="Prefer not to say">
+                                        Prefer not to say
+                                    </option>
+
+                                </select>
+
+                                <div class="invalid-feedback">
+                                    Please select an option.
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PASSWORD -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold"
+                                   for="password">
+                                Password
+                            </label>
+
+                            <div class="input-group">
+
+                                <input
+                                    type="password"
+                                    class="form-control"
+                                    id="password"
+                                    name="password"
+                                    placeholder="Create a password"
+                                    minlength="8"
+                                    autocomplete="new-password"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-secondary"
+                                    onclick="togglePassword('password','passwordIcon')"
+                                    aria-label="Show or hide password">
+
+                                    <i class="bi bi-eye"
+                                       id="passwordIcon"></i>
+
+                                </button>
+
+                                <div class="invalid-feedback">
+                                    Password must contain at least 8 characters.
+                                </div>
+
+                            </div>
+
+                            <small class="text-muted">
+                                Use at least 8 characters.
+                            </small>
+
+                        </div>
+
+
+                        <!-- CONFIRM PASSWORD -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold"
+                                   for="confirm_password">
+                                Confirm Password
+                            </label>
+
+                            <div class="input-group">
+
+                                <input
+                                    type="password"
+                                    class="form-control"
+                                    id="confirm_password"
+                                    name="confirm_password"
+                                    placeholder="Confirm your password"
+                                    autocomplete="new-password"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-secondary"
+                                    onclick="togglePassword('confirm_password','confirmPasswordIcon')"
+                                    aria-label="Show or hide confirm password">
+
+                                    <i class="bi bi-eye"
+                                       id="confirmPasswordIcon"></i>
+
+                                </button>
+
+                                <div class="invalid-feedback"
+                                     id="confirmPasswordError">
+                                    Please confirm your password.
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- TERMS AND CONDITIONS -->
+
+                        <div class="form-check mb-4">
+
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                id="terms"
+                                name="terms"
+                                value="1"
+                                required
+                            >
+
+                            <label class="form-check-label small"
+                                   for="terms">
+
+                                I agree to the
+                                <a href="/terms"
+                                   class="text-primary fw-semibold">
+                                    Terms and Conditions
+                                </a>
+                                and
+                                <a href="/privacy"
+                                   class="text-primary fw-semibold">
+                                    Privacy Policy
+                                </a>.
+
+                            </label>
+
+                            <div class="invalid-feedback">
+                                Please accept the terms and conditions.
+                            </div>
+
+                        </div>
+
+
+                        <!-- REGISTER BUTTON -->
+
+                        <button type="submit"
+                                class="btn btn-primary w-100 py-3">
+
+                            <i class="bi bi-person-plus me-2"></i>
+                            Create My Account
+
+                        </button>
+
+
+                        <!-- LOGIN LINK -->
+
+                        <div class="text-center mt-4">
+
+                            <p class="text-muted mb-0">
+
+                                Already have an account?
+
+                                <a href="/login"
+                                   class="text-primary fw-bold">
+                                    Login Here
+                                </a>
+
+                            </p>
+
+                        </div>
+
+                    </form>
+
+
+                    <div class="text-center mt-4">
+
+                        <a href="/"
+                           class="text-muted small">
+
+                            <i class="bi bi-arrow-left me-1"></i>
+                            Back to Home
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+
+// Registration form password matching validation
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("registerForm");
+
+    const password = document.getElementById("password");
+
+    const confirmPassword =
+        document.getElementById("confirm_password");
+
+    if (!form || !password || !confirmPassword) return;
+
+    function validatePasswordMatch() {
+
+        if (confirmPassword.value === "") {
+
+            confirmPassword.setCustomValidity("");
+
+        } else if (password.value !== confirmPassword.value) {
+
+            confirmPassword.setCustomValidity(
+                "Passwords do not match."
+            );
+
+        } else {
+
+            confirmPassword.setCustomValidity("");
+
+        }
+
+    }
+
+    password.addEventListener("input", validatePasswordMatch);
+
+    confirmPassword.addEventListener("input", validatePasswordMatch);
+
+    form.addEventListener("submit", function (event) {
+
+        validatePasswordMatch();
+
+        if (!form.checkValidity()) {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+        }
+
+        form.classList.add("was-validated");
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

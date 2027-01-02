@@ -1,3 +1,283 @@
+
 {% extends "base.html" %}
+
 {% block title %}Login | MedNeura{% endblock %}
-{% block content %}<h1>Login</h1>{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="container">
+
+        <div class="row justify-content-center align-items-center g-5">
+
+            <!-- LEFT INFORMATION SECTION -->
+
+            <div class="col-lg-5 d-none d-lg-block">
+
+                <span class="section-subtitle">
+                    WELCOME BACK
+                </span>
+
+                <h1 class="fw-bold mt-3">
+                    Your Health Journey
+                    <span class="text-primary">Continues Here.</span>
+                </h1>
+
+                <p class="text-muted mt-3">
+                    Sign in to your MedNeura account and explore
+                    intelligent healthcare information and
+                    digital health services.
+                </p>
+
+                <img
+                    src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800"
+                    alt="Healthcare professional"
+                    class="hero-image mt-4"
+                    loading="lazy"
+                >
+
+                <div class="d-flex gap-3 mt-4">
+
+                    <div class="card-icon">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+
+                    <div>
+                        <h6 class="fw-bold mb-1">
+                            Your Account Matters
+                        </h6>
+
+                        <p class="text-muted small">
+                            Access your personal healthcare account.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOGIN FORM -->
+
+            <div class="col-lg-5 col-md-8">
+
+                <div class="auth-card">
+
+                    <div class="text-center mb-4">
+
+                        <div class="card-icon mx-auto">
+                            <i class="bi bi-person-circle"></i>
+                        </div>
+
+                        <h2>Welcome Back!</h2>
+
+                        <p class="text-muted">
+                            Login to your MedNeura account.
+                        </p>
+
+                    </div>
+
+
+                    <!-- FLASH MESSAGES -->
+
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+
+                            {% for category, message in messages %}
+
+                                <div class="alert alert-{{ category }} alert-dismissible fade show"
+                                     role="alert">
+
+                                    {{ message }}
+
+                                    <button type="button"
+                                            class="btn-close"
+                                            data-bs-dismiss="alert">
+                                    </button>
+
+                                </div>
+
+                            {% endfor %}
+
+                        {% endif %}
+                    {% endwith %}
+
+
+                    <!-- LOGIN FORM -->
+
+                    <form action="{{ url_for('login') }}"
+                          method="POST"
+                          class="needs-validation"
+                          novalidate>
+
+                        {% if csrf_token is defined %}
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   value="{{ csrf_token() }}">
+                        {% endif %}
+
+
+                        <!-- EMAIL -->
+
+                        <div class="mb-3">
+
+                            <label for="email"
+                                   class="form-label fw-semibold">
+                                Email Address
+                            </label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text bg-white">
+                                    <i class="bi bi-envelope text-primary"></i>
+                                </span>
+
+                                <input
+                                    type="email"
+                                    class="form-control"
+                                    id="email"
+                                    name="email"
+                                    placeholder="Enter your email address"
+                                    autocomplete="email"
+                                    required
+                                >
+
+                                <div class="invalid-feedback">
+                                    Please enter a valid email address.
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PASSWORD -->
+
+                        <div class="mb-3">
+
+                            <label for="password"
+                                   class="form-label fw-semibold">
+                                Password
+                            </label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text bg-white">
+                                    <i class="bi bi-lock text-primary"></i>
+                                </span>
+
+                                <input
+                                    type="password"
+                                    class="form-control"
+                                    id="password"
+                                    name="password"
+                                    placeholder="Enter your password"
+                                    autocomplete="current-password"
+                                    required
+                                >
+
+                                <button
+                                    class="btn btn-outline-secondary"
+                                    type="button"
+                                    onclick="togglePassword('password','passwordIcon')"
+                                    aria-label="Show or hide password">
+
+                                    <i class="bi bi-eye"
+                                       id="passwordIcon"></i>
+
+                                </button>
+
+                                <div class="invalid-feedback">
+                                    Please enter your password.
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- REMEMBER AND FORGOT PASSWORD -->
+
+                        <div class="d-flex justify-content-between
+                                    align-items-center mb-4">
+
+                            <div class="form-check">
+
+                                <input
+                                    class="form-check-input"
+                                    type="checkbox"
+                                    id="remember"
+                                    name="remember"
+                                    value="1"
+                                >
+
+                                <label class="form-check-label small"
+                                       for="remember">
+                                    Remember me
+                                </label>
+
+                            </div>
+
+                            <a href="/forgot-password"
+                               class="small text-primary fw-semibold">
+                                Forgot Password?
+                            </a>
+
+                        </div>
+
+
+                        <!-- LOGIN BUTTON -->
+
+                        <button type="submit"
+                                class="btn btn-primary w-100 py-3">
+
+                            <i class="bi bi-box-arrow-in-right me-2"></i>
+                            Login to Account
+
+                        </button>
+
+
+                        <!-- REGISTER LINK -->
+
+                        <div class="text-center mt-4">
+
+                            <p class="text-muted mb-0">
+
+                                Don't have an account?
+
+                                <a href="/register"
+                                   class="text-primary fw-bold">
+                                    Create Account
+                                </a>
+
+                            </p>
+
+                        </div>
+
+                    </form>
+
+
+                    <div class="text-center mt-4">
+
+                        <a href="/"
+                           class="text-muted small">
+
+                            <i class="bi bi-arrow-left me-1"></i>
+                            Back to Home
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

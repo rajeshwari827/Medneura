@@ -1,1 +1,508 @@
-/* MedNeura styles */
+/* ==========================================
+   MEDNEURA - MAIN WEBSITE STYLESHEET
+========================================== */
+
+/* 1. ROOT VARIABLES */
+
+:root {
+    --primary: #1677d2;
+    --primary-dark: #0756a5;
+    --secondary: #13b8a6;
+    --light-blue: #eaf5ff;
+    --dark: #183153;
+    --text: #5b6b7c;
+    --white: #ffffff;
+    --background: #f7fbff;
+    --border: #e5edf5;
+
+    --shadow: 0 8px 30px rgba(20, 65, 110, 0.08);
+    --radius: 14px;
+}
+
+
+/* 2. GLOBAL STYLES */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+section {
+    padding: 80px 0;
+}
+
+
+/* 3. NAVIGATION BAR */
+
+.navbar {
+    padding: 16px 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar-brand {
+    font-size: 27px;
+    color: var(--dark);
+    letter-spacing: -1px;
+}
+
+.navbar-brand i {
+    font-size: 25px;
+    margin-right: 5px;
+}
+
+.navbar .nav-link {
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 7px;
+    transition: 0.3s;
+}
+
+.navbar .nav-link:hover {
+    color: var(--primary);
+}
+
+.navbar-toggler {
+    border: none;
+    box-shadow: none !important;
+}
+
+
+/* 4. BUTTONS */
+
+.btn {
+    border-radius: 8px;
+    padding: 11px 22px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary);
+    color: white;
+}
+
+
+/* 5. COMMON HEADINGS */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: var(--text);
+    max-width: 650px;
+    margin: auto;
+}
+
+.section-subtitle {
+    color: var(--secondary);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+
+/* 6. CARDS */
+
+.custom-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    height: 100%;
+    box-shadow: var(--shadow);
+    transition: 0.3s ease;
+}
+
+.custom-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(20, 65, 110, 0.12);
+}
+
+.card-icon {
+    width: 55px;
+    height: 55px;
+    background: var(--light-blue);
+    color: var(--primary);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+
+/* 7. HERO SECTION */
+
+.hero-section {
+    background:
+        radial-gradient(circle at 90% 20%, #d9f2ff 0, transparent 35%),
+        linear-gradient(120deg, #f4faff, #e9f6ff);
+
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    padding: 90px 0;
+}
+
+.hero-section h1 {
+    font-size: 53px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--dark);
+    margin-bottom: 22px;
+}
+
+.hero-section h1 span {
+    color: var(--primary);
+}
+
+.hero-section p {
+    color: var(--text);
+    font-size: 16px;
+    margin-bottom: 30px;
+    max-width: 550px;
+}
+
+.hero-image {
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    object-fit: cover;
+}
+
+
+/* 8. SERVICE SECTION */
+
+.services-section {
+    background: var(--white);
+}
+
+.service-card {
+    background: var(--white);
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    height: 100%;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-5px);
+}
+
+.service-card h5 {
+    font-weight: 700;
+    margin: 15px 0 10px;
+}
+
+.service-card p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+
+/* 9. FOOTER */
+
+.footer-section {
+    background: #edf5fc;
+    padding: 65px 0 25px;
+    margin-top: 40px;
+}
+
+.footer-section h4 {
+    color: var(--dark);
+    margin-bottom: 18px;
+}
+
+.footer-section h6 {
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.footer-section p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.footer-links a {
+    color: var(--text);
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--primary);
+    padding-left: 4px;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background: white;
+    color: var(--primary);
+    border-radius: 50%;
+    margin-right: 8px;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.footer-section hr {
+    border-color: #d5e2ef;
+    margin: 35px 0 20px;
+}
+
+.copyright {
+    color: var(--text);
+    font-size: 13px;
+}
+
+
+/* 10. FORM STYLING */
+
+.form-control,
+.form-select {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(22, 119, 210, 0.1);
+}
+
+
+/* 11. AUTHENTICATION PAGES */
+
+.auth-section {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 15px;
+}
+
+.auth-card {
+    background: white;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 480px;
+}
+
+.auth-card h2 {
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+
+/* 12. CHATBOT */
+
+.chat-container {
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.chat-header {
+    background: var(--primary);
+    color: white;
+    padding: 20px;
+}
+
+.chat-messages {
+    min-height: 350px;
+    max-height: 450px;
+    overflow-y: auto;
+    padding: 25px;
+}
+
+.chat-message {
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    max-width: 80%;
+}
+
+.bot-message {
+    background: var(--light-blue);
+    color: var(--dark);
+}
+
+.user-message {
+    background: var(--primary);
+    color: white;
+    margin-left: auto;
+}
+
+.chat-input {
+    padding: 15px;
+    border-top: 1px solid var(--border);
+}
+
+
+/* 13. DASHBOARD */
+
+.dashboard-card {
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+    height: 100%;
+}
+
+.dashboard-icon {
+    font-size: 28px;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.dashboard-number {
+    font-size: 30px;
+    font-weight: 800;
+}
+
+
+/* 14. ANIMATIONS */
+
+.fade-in {
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* 15. RESPONSIVE DESIGN */
+
+@media (max-width: 991px) {
+
+    .hero-section {
+        text-align: center;
+        padding: 70px 0;
+    }
+
+    .hero-section h1 {
+        font-size: 40px;
+    }
+
+    .hero-section p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-image {
+        margin-top: 35px;
+    }
+
+    .navbar-nav {
+        padding: 15px 0;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    section {
+        padding: 55px 0;
+    }
+
+    .hero-section h1 {
+        font-size: 33px;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .auth-card {
+        padding: 25px;
+    }
+
+    .footer-section {
+        padding-top: 45px;
+    }
+
+}

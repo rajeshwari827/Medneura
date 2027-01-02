@@ -1,0 +1,416 @@
+
+{% extends "base.html" %}
+
+{% block title %}Medicine Information | MedNeura{% endblock %}
+
+{% block head %}
+<style>
+    .medicine-page {
+        background: #f4f8fc;
+        padding: 50px 0 75px;
+    }
+
+    .medicine-hero {
+        background: linear-gradient(120deg, #0875cf, #12a9ad);
+        color: white;
+        padding: 55px 25px;
+        border-radius: 20px;
+        text-align: center;
+    }
+
+    .medicine-search {
+        max-width: 650px;
+        margin: 25px auto 0;
+    }
+
+    .medicine-search .form-control {
+        padding: 15px;
+        border: none;
+        border-radius: 10px 0 0 10px;
+    }
+
+    .medicine-search .btn {
+        border-radius: 0 10px 10px 0;
+        padding: 0 22px;
+    }
+
+    .medicine-card {
+        height: 100%;
+        background: white;
+        border: 1px solid #e7eef5;
+        border-radius: 15px;
+        padding: 23px;
+        box-shadow: 0 5px 18px rgba(20, 65, 110, .05);
+        transition: .3s;
+    }
+
+    .medicine-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(20, 65, 110, .10);
+    }
+
+    .medicine-icon {
+        width: 52px;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 13px;
+        background: #eaf4ff;
+        color: #0875cf;
+        font-size: 24px;
+    }
+
+    .medicine-tag {
+        display: inline-block;
+        background: #eaf5ff;
+        color: #0875cf;
+        padding: 5px 11px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .medicine-info {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        border: 1px solid #e5edf5;
+    }
+
+    .medicine-result {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        border: 1px solid #dceaf5;
+    }
+
+    @media(max-width:576px) {
+        .medicine-hero {
+            padding: 40px 18px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<section class="medicine-page">
+
+    <div class="container">
+
+        <!-- HERO SECTION -->
+
+        <div class="medicine-hero">
+
+            <i class="bi bi-capsule-pill display-3"></i>
+
+            <h1 class="fw-bold mt-3">
+                Medicine Information Center
+            </h1>
+
+            <p class="mb-0">
+                Explore general medicine information and learn
+                about medicine safety and precautions.
+            </p>
+
+
+            <!-- SEARCH FORM -->
+
+            <form action="{{ url_for('medicine') }}"
+                  method="GET"
+                  class="medicine-search">
+
+                <div class="input-group">
+
+                    <input
+                        type="search"
+                        name="search"
+                        class="form-control"
+                        placeholder="Search medicine by name..."
+                        value="{{ request.args.get('search', '') }}"
+                        aria-label="Search medicine"
+                        required
+                    >
+
+                    <button class="btn btn-light text-primary fw-bold"
+                            type="submit">
+
+                        <i class="bi bi-search me-1"></i>
+                        Search
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show mt-4"
+                         role="alert">
+
+                        {{ message }}
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert">
+                        </button>
+
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+
+        <!-- SEARCH RESULTS -->
+
+        {% if search_performed %}
+
+            <div class="mt-5">
+
+                <h3 class="fw-bold mb-3">
+                    Search Results
+                </h3>
+
+                {% if medicines %}
+
+                    <div class="row g-4">
+
+                        {% for medicine in medicines %}
+
+                            <div class="col-md-6 col-lg-4">
+
+                                <div class="medicine-card">
+
+                                    <div class="medicine-icon mb-3">
+                                        <i class="bi bi-capsule"></i>
+                                    </div>
+
+                                    <span class="medicine-tag">
+                                        {{ medicine.category or 'Medicine' }}
+                                    </span>
+
+                                    <h5 class="fw-bold mt-3">
+                                        {{ medicine.name }}
+                                    </h5>
+
+                                    {% if medicine.description %}
+                                        <p class="text-muted small">
+                                            {{ medicine.description }}
+                                        </p>
+                                    {% endif %}
+
+                                    {% if medicine.uses %}
+                                        <p class="small">
+                                            <strong>General uses:</strong>
+                                            {{ medicine.uses }}
+                                        </p>
+                                    {% endif %}
+
+                                    {% if medicine.precautions %}
+                                        <p class="small mb-0">
+                                            <strong>Precautions:</strong>
+                                            {{ medicine.precautions }}
+                                        </p>
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="alert alert-info mt-3">
+                        <i class="bi bi-info-circle me-2"></i>
+                        No medicine information found. Please check
+                        the spelling or try another medicine name.
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- POPULAR CATEGORIES -->
+
+        <div class="mt-5">
+
+            <div class="text-center mb-4">
+
+                <h2 class="fw-bold">
+                    Explore Medicine Categories
+                </h2>
+
+                <p class="text-muted">
+                    Browse common medicine categories.
+                </p>
+
+            </div>
+
+
+            <div class="row g-4">
+
+                <div class="col-6 col-md-4 col-lg-3">
+
+                    <div class="medicine-card text-center">
+
+                        <div class="medicine-icon mx-auto mb-3">
+                            <i class="bi bi-thermometer-half"></i>
+                        </div>
+
+                        <h6 class="fw-bold">Pain Relief</h6>
+
+                        <p class="text-muted small mb-0">
+                            General pain-relief information
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-md-4 col-lg-3">
+
+                    <div class="medicine-card text-center">
+
+                        <div class="medicine-icon mx-auto mb-3">
+                            <i class="bi bi-shield-plus"></i>
+                        </div>
+
+                        <h6 class="fw-bold">Antibiotics</h6>
+
+                        <p class="text-muted small mb-0">
+                            Information about bacterial infections
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-md-4 col-lg-3">
+
+                    <div class="medicine-card text-center">
+
+                        <div class="medicine-icon mx-auto mb-3">
+                            <i class="bi bi-heart-pulse"></i>
+                        </div>
+
+                        <h6 class="fw-bold">Heart Health</h6>
+
+                        <p class="text-muted small mb-0">
+                            Cardiovascular medicine information
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-md-4 col-lg-3">
+
+                    <div class="medicine-card text-center">
+
+                        <div class="medicine-icon mx-auto mb-3">
+                            <i class="bi bi-droplet-half"></i>
+                        </div>
+
+                        <h6 class="fw-bold">Diabetes Care</h6>
+
+                        <p class="text-muted small mb-0">
+                            Diabetes medicine information
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MEDICINE SAFETY -->
+
+        <div class="medicine-info mt-5">
+
+            <div class="row align-items-center g-4">
+
+                <div class="col-md-2 text-center">
+
+                    <i class="bi bi-shield-check text-primary"
+                       style="font-size:65px;">
+                    </i>
+
+                </div>
+
+                <div class="col-md-10">
+
+                    <h4 class="fw-bold">
+                        Medicine Safety Matters
+                    </h4>
+
+                    <p class="text-muted mb-2">
+                        Medicines should always be used responsibly
+                        and according to professional medical advice.
+                    </p>
+
+                    <ul class="text-muted small mb-0">
+
+                        <li>Never take prescription medicine without proper medical advice.</li>
+
+                        <li>Follow the dosage instructions provided by your doctor or pharmacist.</li>
+
+                        <li>Check for allergies and possible medicine interactions.</li>
+
+                        <li>Do not share prescription medicines with others.</li>
+
+                        <li>Consult a pharmacist or doctor if you experience side effects.</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DISCLAIMER -->
+
+        <div class="alert alert-warning border-0 mt-4">
+
+            <h6 class="fw-bold">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                Important Medical Disclaimer
+            </h6>
+
+            <p class="small mb-0">
+                MedNeura provides general educational medicine
+                information. It does not prescribe medicines or
+                recommend individual dosages. Always consult a
+                registered medical practitioner or qualified
+                pharmacist before using any medicine.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

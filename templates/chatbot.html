@@ -1,0 +1,523 @@
+
+{% extends "base.html" %}
+
+{% block title %}AI Health Assistant | MedNeura{% endblock %}
+
+{% block head %}
+<style>
+    .chatbot-page {
+        padding: 45px 0 70px;
+        background: #f3f8fd;
+    }
+
+    .chatbot-wrapper {
+        max-width: 1050px;
+        margin: auto;
+        background: white;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 10px 35px rgba(20,65,110,0.09);
+    }
+
+    .chatbot-header {
+        background: linear-gradient(120deg,#0875cf,#13a9b4);
+        color: white;
+        padding: 23px 28px;
+    }
+
+    .bot-avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: white;
+        color: #0875cf;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+    }
+
+    .online-dot {
+        width: 9px;
+        height: 9px;
+        display: inline-block;
+        border-radius: 50%;
+        background: #5df29b;
+        margin-right: 6px;
+    }
+
+    .chatbot-body {
+        display: flex;
+        flex-direction: column;
+        height: 530px;
+    }
+
+    .chat-messages {
+        flex: 1;
+        overflow-y: auto;
+        padding: 25px;
+        background: #fbfdff;
+    }
+
+    .message-row {
+        display: flex;
+        margin-bottom: 20px;
+        gap: 10px;
+        align-items: flex-end;
+    }
+
+    .message-row.user {
+        justify-content: flex-end;
+    }
+
+    .message-avatar {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: #e7f3ff;
+        color: #1677d2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .message-content {
+        max-width: 75%;
+        padding: 13px 17px;
+        border-radius: 15px 15px 15px 3px;
+        background: #eaf4ff;
+        color: #183153;
+        font-size: 14px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .user .message-content {
+        background: #1677d2;
+        color: white;
+        border-radius: 15px 15px 3px 15px;
+    }
+
+    .message-time {
+        display: block;
+        font-size: 10px;
+        margin-top: 6px;
+        opacity: 0.7;
+    }
+
+    .chatbot-input-area {
+        padding: 18px 22px;
+        border-top: 1px solid #e5edf5;
+        background: white;
+    }
+
+    .chat-input-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #f5f9fd;
+        border: 1px solid #e0eaf4;
+        border-radius: 12px;
+        padding: 7px 10px;
+    }
+
+    .chat-input-box input {
+        border: none;
+        outline: none;
+        box-shadow: none;
+        background: transparent;
+        flex: 1;
+        padding: 10px;
+        min-width: 0;
+    }
+
+    .chat-input-box input:focus {
+        box-shadow: none;
+    }
+
+    .send-button {
+        width: 43px;
+        height: 43px;
+        border: none;
+        border-radius: 10px;
+        background: #1677d2;
+        color: white;
+        font-size: 19px;
+    }
+
+    .suggestion-button {
+        border: 1px solid #d9e8f7;
+        color: #1677d2;
+        background: white;
+        border-radius: 20px;
+        padding: 8px 14px;
+        font-size: 12px;
+        margin: 4px;
+        transition: 0.3s;
+    }
+
+    .suggestion-button:hover {
+        background: #eaf4ff;
+        border-color: #1677d2;
+    }
+
+    .typing-indicator {
+        color: #6b7c8f;
+        font-size: 13px;
+        padding: 8px 15px;
+    }
+
+    @media(max-width:576px) {
+        .chatbot-body {
+            height: 570px;
+        }
+
+        .chatbot-header {
+            padding: 17px;
+        }
+
+        .chat-messages {
+            padding: 15px;
+        }
+
+        .message-content {
+            max-width: 85%;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<section class="chatbot-page">
+
+    <div class="container">
+
+        <!-- PAGE INTRODUCTION -->
+
+        <div class="text-center mb-4">
+
+            <span class="section-subtitle">
+                MEDNEURA INTELLIGENCE
+            </span>
+
+            <h1 class="fw-bold mt-2">
+                AI Health Assistant
+            </h1>
+
+            <p class="text-muted">
+                Your digital companion for general healthcare information.
+            </p>
+
+        </div>
+
+
+        <div class="chatbot-wrapper">
+
+            <!-- CHAT HEADER -->
+
+            <div class="chatbot-header">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <div class="bot-avatar">
+                        <i class="bi bi-robot"></i>
+                    </div>
+
+                    <div class="flex-grow-1">
+
+                        <h5 class="fw-bold mb-1">
+                            MedNeura AI Assistant
+                        </h5>
+
+                        <small>
+                            <span class="online-dot"></span>
+                            Healthcare information assistant
+                        </small>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-light btn-sm"
+                            id="clearChat">
+
+                        <i class="bi bi-trash me-1"></i>
+                        Clear Chat
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- CHAT BODY -->
+
+            <div class="chatbot-body">
+
+                <div class="chat-messages"
+                     id="chatMessages"
+                     aria-live="polite">
+
+                    <!-- INITIAL AI MESSAGE -->
+
+                    <div class="message-row bot">
+
+                        <div class="message-avatar">
+                            <i class="bi bi-robot"></i>
+                        </div>
+
+                        <div class="message-content">
+
+                            Hello! Welcome to MedNeura. 👋
+
+                            I am your AI Health Assistant. You can ask
+                            me general questions about health awareness,
+                            wellness, symptoms and healthcare topics.
+
+                            How can I help you today?
+
+                            <span class="message-time">AI Assistant</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BACKEND CHAT HISTORY -->
+
+                    {% if chat_history %}
+
+                        {% for message in chat_history %}
+
+                            <div class="message-row {{ 'user' if message.role == 'user' else 'bot' }}">
+
+                                {% if message.role != 'user' %}
+                                    <div class="message-avatar">
+                                        <i class="bi bi-robot"></i>
+                                    </div>
+                                {% endif %}
+
+                                <div class="message-content">
+                                    {{ message.content }}
+                                    <span class="message-time">
+                                        {{ message.role|capitalize }}
+                                    </span>
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- SUGGESTED QUESTIONS -->
+
+                <div class="px-3 pt-2 pb-2 border-top">
+
+                    <small class="text-muted fw-semibold">
+                        Suggested Questions
+                    </small>
+
+                    <div class="mt-2">
+
+                        <button class="suggestion-button"
+                                type="button"
+                                data-question="How can I maintain a healthy lifestyle?">
+                            Healthy lifestyle
+                        </button>
+
+                        <button class="suggestion-button"
+                                type="button"
+                                data-question="What are the benefits of drinking enough water?">
+                            Benefits of water
+                        </button>
+
+                        <button class="suggestion-button"
+                                type="button"
+                                data-question="How important is regular exercise?">
+                            Regular exercise
+                        </button>
+
+                        <button class="suggestion-button"
+                                type="button"
+                                data-question="How can I improve my sleep quality?">
+                            Better sleep
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MESSAGE INPUT -->
+
+                <div class="chatbot-input-area">
+
+                    <form id="medneuraChatForm"
+                          action="{{ url_for('chatbot') }}"
+                          method="POST">
+
+                        {% if csrf_token is defined %}
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   value="{{ csrf_token() }}">
+                        {% endif %}
+
+                        <div class="chat-input-box">
+
+                            <input
+                                type="text"
+                                name="message"
+                                id="medneuraChatInput"
+                                placeholder="Ask your health-related question..."
+                                autocomplete="off"
+                                maxlength="2000"
+                                required
+                                aria-label="Enter your message"
+                            >
+
+                            <button type="submit"
+                                    class="send-button"
+                                    aria-label="Send message">
+
+                                <i class="bi bi-send-fill"></i>
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <p class="text-muted text-center mt-2 mb-0"
+                       style="font-size:11px;">
+
+                        <i class="bi bi-shield-check me-1"></i>
+                        Please avoid sharing sensitive personal information.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MEDICAL DISCLAIMER -->
+
+        <div class="alert alert-info border-0 mt-4">
+
+            <h6 class="fw-bold">
+                <i class="bi bi-info-circle me-2"></i>
+                Important Medical Disclaimer
+            </h6>
+
+            <p class="small mb-0">
+                This AI assistant provides general healthcare
+                information only. It cannot diagnose diseases,
+                prescribe medicines or replace a qualified doctor.
+                For emergencies, seek immediate medical assistance.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const chatInput =
+        document.getElementById("medneuraChatInput");
+
+    const chatMessages =
+        document.getElementById("chatMessages");
+
+    const chatForm =
+        document.getElementById("medneuraChatForm");
+
+    const clearButton =
+        document.getElementById("clearChat");
+
+
+    // Scroll chat to latest message
+
+    function scrollToBottom() {
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    }
+
+    scrollToBottom();
+
+
+    // Suggested question functionality
+
+    document.querySelectorAll(".suggestion-button")
+        .forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                chatInput.value = this.dataset.question;
+
+                chatInput.focus();
+
+            });
+
+        });
+
+
+    // Clear chat interface
+
+    clearButton.addEventListener("click", function () {
+
+        const confirmed = confirm(
+            "Are you sure you want to clear the chat display?"
+        );
+
+        if (!confirmed) return;
+
+        chatMessages.innerHTML = "";
+
+        const welcome = document.createElement("div");
+
+        welcome.className = "message-row bot";
+
+        const avatar = document.createElement("div");
+
+        avatar.className = "message-avatar";
+        avatar.innerHTML = '<i class="bi bi-robot"></i>';
+
+        const content = document.createElement("div");
+
+        content.className = "message-content";
+
+        content.textContent =
+            "Hello! Welcome back to MedNeura. How can I help you today?";
+
+        welcome.appendChild(avatar);
+        welcome.appendChild(content);
+
+        chatMessages.appendChild(welcome);
+
+    });
+
+
+});
+
+</script>
+
+{% endblock %}
