@@ -1,28 +1,38 @@
-"""MedNeura Flask application entry point."""
 
-from flask import Flask, render_template
+from flask import Flask, jsonify
+from flask_cors import CORS
+from config import Config
+from database import db
 
-app = Flask(__name__)
-
-
-@app.route("/")
-def index():
-    return render_template("index.html")
+from routes.main import main_bp
+from routes.auth import auth_bp
 
 
-@app.route("/login")
-def login():
-    return render_template("login.html")
+def create_app():
+
+    app = Flask(__name__)
+
+    app.config.from_object(Config)
+
+    CORS(app)
+
+    db.init_app(app)
+
+    app.register_blueprint(main_bp)
+    app.register_blueprint(auth_bp)
+
+    @app.route("/")
+    def home():
+        return jsonify({
+            "success": True,
+            "message": "Welcome to MedNeura Backend!",
+            "status": "Running"
+        })
+
+    return app
 
 
-@app.route("/register")
-def register():
-    return render_template("register.html")
-
-
-@app.route("/dashboard")
-def dashboard():
-    return render_template("dashboard.html")
+app = create_app()
 
 
 if __name__ == "__main__":
